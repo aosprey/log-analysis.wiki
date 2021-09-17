@@ -4,4 +4,4 @@ Performance analysis of high resolution UM suites, based on cylc-run log files.
 
 * [[Details of analysis scripts | Analysis scripts]]
 
-* [[Notes on the metrics | Notes on metrics]]
+* [[Notes on the performance metrics | Metrics]]
