@@ -2,6 +2,8 @@
 
 The analysis should run on Jasmin under a python 3 environment, but this hasn't been tested. 
 
+Either add to the runs in an existing directory (e.g. N1280) or make a new directory for a new set of runs. These instructions assume you are adding a new Archer2 suite to the N1280 set. 
+
 ## Process the log files 
 
 1. Gather the `cylc-run` logs. 
@@ -28,3 +30,10 @@ The analysis should run on Jasmin under a python 3 environment, but this hasn't 
    * Most of the information can be gathered from looking at the Rose suite setup. 
    * The start and end times can be derived from looking at the job logs. In particular the start time is taken to be the time the first model job is submitted (not including any false starts). The end time should be when the last post-processing task completes, for running suites it's just the time of the latest log files. 
 
+2. Add new suite to the analysis scripts in `analyse_data/`. 
+   
+   * See <link> for details of each of the analysis scripts. 
+   * Ensure the analysis functions are in the environment. 
+     `export PYTHONPATH=/path-to-dir/log-analysis/scripts/analysis:$PYTHONPATH`
+   * Add the suite id to the list of archer2 suites at the top of the file. 
+   * Make any other changes as necessary (e.g. adding a colour for plotting), and run the scripts. 
