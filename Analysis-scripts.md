@@ -69,10 +69,11 @@ We could potentially work out which failures were machine or other issues, and w
 
 We work out which tasks succeeded based on method described [[above|Analysis-scripts#procedure]], and then calculate metrics using either the full set of tasks, or just the succeeded ones. We have a full set of logs for the Archer and Archer2 runs, plus all the raw cylc files, so these costs can be considered accurate. 
 
-The costs in terms of Archer and Archer2 allocation units are calculated using the published rates
+The costs in terms of Archer and Archer2 allocation units are calculated using the published rates. For Archer suites, we calculate the MAU cost first, then convert to CUs; and for Archer2 suites we do the converse and calculate CUs then convert to MAUs.
+
 * For [[Archer|https://www.archer.ac.uk/access/au-calculator/]] this is 0.36 kAU per node hour. 
 * For [[Archer2|https://www.archer2.ac.uk/support-access/cu-calc.html]] it is 1 CU per node hour. 
-For Archer suites, we calculate the MAU cost first, then convert to CUs; and for Archer2 suites we do the converse and calculate CUs then convert to MAUs. The conversion is done using the [[rate|https://www.archer2.ac.uk/support-access/onboarding-data-migration]] 1.5156 kAU to 1 CU. 
+* The [[conversion|https://www.archer2.ac.uk/support-access/onboarding-data-migration]] is 1.5156 kAU to 1 CU. 
 
 ## runtime_variability.py
 
