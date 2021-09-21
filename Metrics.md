@@ -1,1 +1,0 @@
-Some notes on the performance metrics calculated. 
