@@ -79,34 +79,46 @@ The costs in terms of Archer and Archer2 allocation units are calculated using t
 
 ### Overview 
 
-
+Plots the run time for each cycle, in terms of time in hours, and SYPD. 
 
 ### Inputs 
 
-
+* `../files/suite_info_N1280.csv` : Summary information on the runs to process
+* `../files/processed/` : CSV file with information on each of the UM atmos tasks run by the suite. 
 
 ### Outputs 
 
-
+* `../plots/` : 
+  * `xcs_sypd_variability.png` : SYPD per cycle for XCS suites
+  * `archer_sypd_variability.png` : SYPD per cycle for Archer suites 
+  * `archer2_sypd_variability.png` : SYPD per cycle for Archer2 suites
+  * `archer_archer2_sypd_variability.png` : SYPD per cycle for Archer and Archer2 suites together.
+  * `archer_runtime_variability.png` : Runtime in hours per cycle for Archer suites. 
+  * `archer2_runtime_variability.png` : Runtime in hours per cycle for Archer2 suites. 
 
 ### Procedure 
 
-
+We plot the model speed (in SYPD) and run time for all successful tasks (see [[above|Analysis-scripts#procedure]]), against the model cycle. We generate plots for all the suites for each machine, and additionally plot the Archer and Archer2 suites together. Since these have different model dates, we re-index the data against the month of the simulation. 
 
 ## queue_variability.py
 
 ### Overview 
 
-
+Plots the queue time for each cycle in hours. 
 
 ### Inputs 
 
-
+* `../files/suite_info_N1280.csv` : Summary information on the runs to process
+* `../files/processed/` : CSV file with information on each of the UM atmos tasks run by the suite. 
 
 ### Outputs 
 
-
+* `../plots/` :
+  * `archer_archer2_queue_variability.png` :  Queue time per cycle, plotted against the submission date. 
+  * `archer_archer2_queue_variability_small.png` : Same as above, plotted in a smaller size. 
 
 ### Procedure 
 
+We only consider Archer and Archer2 suites here. The queue time for all tasks is plotted agains the real time the job was submitted. This shows periods where the machine is busy versus quiet. 
 
+Potentially we could look at eg, weekend versus weekday submissions. And possibly we could annotate the plots with the nodes and hours requested in each case. In any case, this can be combined with the mean queue time / SY to show for example, whether running longer cycles is more efficient even if queue time is longer.
