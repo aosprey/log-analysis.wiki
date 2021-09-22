@@ -4,16 +4,16 @@ We use the [CPMIP](https://gmd.copernicus.org/articles/10/19/2017/) definitions 
 
 ## performance_stats.py 
 
-### Overview
+**Overview**
 
 Generates performance statistics for all the N1280 suites we have data for. 
 
-### Inputs
+**Inputs**
 
 * `../files/suite_info_N1280.csv` : Summary information on the runs to process
 * `../files/processed/` : CSV file with information on each of the UM atmos tasks run by the suite. This includes submission time, start time, run time etc. 
 
-### Outputs 
+**Outputs**
 
 * `../files/suite_perf_N1280.csv` : Performance metrics for each suite, plus some of the run information from the suite info file. 
 
@@ -30,7 +30,7 @@ Generates performance statistics for all the N1280 suites we have data for.
   * **CHSY** : Core Hours per Simulated Year
   * **NHSY** : Node Hours per Simulated Year 
 
-### Procedure
+**Procedure**
 
 The metrics are calculated based on averaging over all tasks listed in the csv log files. In some cases we do not have data for every completed cycle. For run time statistics, we exclude any failed tasks, since these may not have run a full cycle. For queue time, we do include failed tasks. We determine failed tasks by ignoring all except the last job per cycle. In the case of one of the Archer2 suites (`u-cf432_1`), we have some jobs that go past the last cycle listed in the suite information file, so these are also filtered out for run time. This job changed the number of nodes mid-way through which is why we split it up. 
 
@@ -40,18 +40,18 @@ The code also reads in additional data from the Archer SAFE logs, and XCS PBS ep
 
 ## archer_archer2_costs.py
 
-### Overview 
+**Overview**
 
 Calculates the costs for the Archer and Archer2 runs, including and excluding failed cycles. For these runs failures are due to machine issues and model instabilities. Looking at the costs with and without failures, shows the inefficiencies inherent to running an unstable configuration. 
 
 We could potentially work out which failures were machine or other issues, and which were model instabilties. But this might need to be done at least semi-manually. 
 
-### Inputs 
+**Inputs**
 
 * `../files/suite_info_N1280.csv` : Summary information on the runs to process
 * `../files/processed/` : CSV file with information on each of the UM atmos tasks run by the suite. 
 
-### Outputs 
+**Outputs**
 
 * `../files/suite_perf_N1280_Archer_Archer2.csv` : Cost metrics, including and excluding failed tasks, for each run. 
 
@@ -65,7 +65,7 @@ We could potentially work out which failures were machine or other issues, and w
   * **CU/SY** : Cost in terms of Archer2 allocation units CUs. 
   * **CU/SY exc fail** : 
 
-### Procedure 
+**Procedure**
 
 We work out which tasks succeeded based on method described [[above|Analysis-scripts#procedure]], and then calculate metrics using either the full set of tasks, or just the succeeded ones. We have a full set of logs for the Archer and Archer2 runs, plus all the raw cylc files, so these costs can be considered accurate. 
 
@@ -77,16 +77,16 @@ The costs in terms of Archer and Archer2 allocation units are calculated using t
 
 ## runtime_variability.py
 
-### Overview 
+**Overview**
 
 Plots the run time for each cycle, in terms of time in hours, and SYPD. 
 
-### Inputs 
+**Inputs**
 
 * `../files/suite_info_N1280.csv` : Summary information on the runs to process
 * `../files/processed/` : CSV file with information on each of the UM atmos tasks run by the suite. 
 
-### Outputs 
+**Outputs**
 
 * `../plots/` : 
   * `xcs_sypd_variability.png` : SYPD per cycle for XCS suites
@@ -96,27 +96,27 @@ Plots the run time for each cycle, in terms of time in hours, and SYPD.
   * `archer_runtime_variability.png` : Runtime in hours per cycle for Archer suites. 
   * `archer2_runtime_variability.png` : Runtime in hours per cycle for Archer2 suites. 
 
-### Procedure 
+**Procedure** 
 
 We plot the model speed (in SYPD) and run time for all successful tasks (see [[above|Analysis-scripts#procedure]]), against the model cycle. We generate plots for all the suites for each machine, and additionally plot the Archer and Archer2 suites together. Since these have different model dates, we re-index the data against the month of the simulation. 
 
 ## queue_variability.py
 
-### Overview 
+**Overview**
 
 Plots the queue time for each cycle in hours. 
 
-### Inputs 
+**Inputs**
 
 * `../files/processed/` : CSV file with information on each of the UM atmos tasks run by the suite. 
 
-### Outputs 
+**Outputs**
 
 * `../plots/` :
   * `archer_archer2_queue_variability.png` :  Queue time per cycle, plotted against the submission date. 
   * `archer_archer2_queue_variability_small.png` : Same as above, plotted in a smaller size. 
 
-### Procedure 
+**Procedure**
 
 We only consider Archer and Archer2 suites here. The queue time for all tasks is plotted agains the real time the job was submitted. This shows periods where the machine is busy versus quiet. 
 
@@ -124,20 +124,20 @@ Potentially we could look at eg, weekend versus weekday submissions. And possibl
 
 ## transfer_rates.py 
 
-### Overview 
+**Overview**
 
 Plots the transfer rate per cycle for two recent runs. 
 
-### Inputs
+**Inputs**
 
 * `../files/processed/` : CSV file with data from transfer tasks, in particular transfer speed, and data size per cycle. 
 
-### Outputs 
+**Outputs**
 
 * `../plots/` :
   * `u-bx090_transfer.png` : Transfer rate per cycle in MB/s for this run, annotated with the mean data volume/cycle. 
   * `u-cd936_transfer.png`
 
-### Procedure 
+**Procedure**
 
 We only plot the two suites that we have the right transfer data for. These runs use rsync and the logs report the transfer rate and data sizes. For gridftp transfers, we need to make sure the logs report the data size. 
