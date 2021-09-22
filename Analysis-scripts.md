@@ -31,7 +31,7 @@ We could potentially work out which failures were machine or other issues, and w
 
 **Procedure**
 
-We work out which tasks succeeded based on method described [[above|Analysis-scripts#procedure]], and then calculate metrics using either the full set of tasks, or just the succeeded ones. We have a full set of logs for the Archer and Archer2 runs, plus all the raw cylc files, so these costs can be considered accurate. 
+We work out which tasks succeeded based on method described [[here|Analysis-scripts#procedure]], and then calculate metrics using either the full set of tasks, or just the succeeded ones. We have a full set of logs for the Archer and Archer2 runs, plus all the raw cylc files, so these costs can be considered accurate. 
 
 The costs in terms of Archer and Archer2 allocation units are calculated using the published rates. For Archer suites, we calculate the MAU cost first, then convert to CUs; and for Archer2 suites we do the converse and calculate CUs then convert to MAUs.
 
@@ -120,7 +120,7 @@ Plots the run time for each cycle, in terms of time in hours, and SYPD.
 
 **Procedure** 
 
-We plot the model speed (in SYPD) and run time for all successful tasks (see [[above|Analysis-scripts#procedure]]), against the model cycle. We generate plots for all the suites for each machine, and additionally plot the Archer and Archer2 suites together. Since these have different model dates, we re-index the data against the month of the simulation. 
+We plot the model speed (in SYPD) and run time for all successful tasks (see [[here|Analysis-scripts#procedure]]), against the model cycle. We generate plots for all the suites for each machine, and additionally plot the Archer and Archer2 suites together. Since these have different model dates, we re-index the data against the month of the simulation. 
 
 ## transfer_rates.py 
 
