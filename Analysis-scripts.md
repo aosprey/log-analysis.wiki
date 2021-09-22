@@ -108,7 +108,6 @@ Plots the queue time for each cycle in hours.
 
 ### Inputs 
 
-* `../files/suite_info_N1280.csv` : Summary information on the runs to process
 * `../files/processed/` : CSV file with information on each of the UM atmos tasks run by the suite. 
 
 ### Outputs 
@@ -122,3 +121,23 @@ Plots the queue time for each cycle in hours.
 We only consider Archer and Archer2 suites here. The queue time for all tasks is plotted agains the real time the job was submitted. This shows periods where the machine is busy versus quiet. 
 
 Potentially we could look at eg, weekend versus weekday submissions. And possibly we could annotate the plots with the nodes and hours requested in each case. In any case, this can be combined with the mean queue time / SY to show for example, whether running longer cycles is more efficient even if queue time is longer.
+
+## transfer_rates.py 
+
+### Overview 
+
+Plots the transfer rate per cycle for two recent runs. 
+
+### Inputs
+
+* `../files/processed/` : CSV file with data from transfer tasks, in particular transfer speed, and data size per cycle. 
+
+### Outputs 
+
+* `../plots/` :
+  * `u-bx090_transfer.png` : Transfer rate per cycle in MB/s for this run, annotated with the mean data volume/cycle. 
+  * `u-cd936_transfer.png`
+
+### Procedure 
+
+We only plot the two suites that we have the right transfer data for. These runs use rsync and the logs report the transfer rate and data sizes. For gridftp transfers, we need to make sure the logs report the data size. 
