@@ -23,6 +23,8 @@ Either add to the runs in an existing directory (e.g. N1280) or make a new direc
    * Run the script from the command-line.
    * This produces the data to be analysed under `files/processed/`. 
 
+Note that there are some example for processing the transfer task, but these only work with rsync transfers. New scripts will need to be written for processing gridftp transfer logs. In particular, we need to extract the size of the data transferred, and the time taken. It is also not clear what happens when a transfer is interrupted. Does the transfer re-copy everything or just the remaining files? 
+
 ## Run the performance analysis 
 
 1. Add suite details to the spreadsheet `files/suite-info.csv`. 
