@@ -38,7 +38,7 @@ load "plot_times"`
 * Report with the following: 
   * startup time (s)
   * shutdown time (s)
-  * mean/median/min/max time per timestep (s) 
+  * mean, median, min and max time per timestep (s) 
 
 **Notes**
 
