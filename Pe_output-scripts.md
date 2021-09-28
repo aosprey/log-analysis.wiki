@@ -35,7 +35,7 @@ load "plot_times"`
 **Outputs** 
 
 * `timestep_times.txt` : File with list of times for each timestep in run. 
-* Report with the following: 
+* Report to stdout with the following: 
   * startup time (s)
   * shutdown time (s)
   * mean, median, min and max time per timestep (s) 
