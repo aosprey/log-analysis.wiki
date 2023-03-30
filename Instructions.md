@@ -14,7 +14,7 @@ Either add to the runs in an existing directory (e.g. N1280) or make a new direc
 
 2. Create a processing script. 
 
-   * In the N1280 (or equiavlent) directory, choose an existing run to use as a template, e.g. `process_u-cd936.sh`.
+   * In the `N1280/process_logs` (or equivalent) directory, choose an existing run to use as a template, e.g. `process_u-cd936.sh`.
    * Edit the variables at the top of the file with the relevant paths. 
    * By default this just extracts times for the atmos task. 
 
