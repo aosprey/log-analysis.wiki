@@ -1,7 +1,5 @@
 # Instructions for running log-analysis code
 
-The analysis should run on Jasmin under a python 3 environment, but this hasn't been tested. 
-
 Either add to the runs in an existing directory (e.g. N1280) or make a new directory for a new set of runs. These instructions assume you are adding a new Archer2 suite to the N1280 set. 
 
 ## Process the log files 
